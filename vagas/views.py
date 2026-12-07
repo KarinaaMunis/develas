@@ -1,60 +1,153 @@
-from django.http import Http404 
-from django.shortcuts import render 
-from vagas.dados import MINHAS_SKILLS, ler_vagas_csv 
-from vagas.regras import compatibilidade, skills_que_faltam, vaga_aberta 
+from datetime import date 
 
  
-def vagas_com_regras(): 
-    """Lê as vagas do CSV e acrescenta, em cada uma, o resultado das regras.""" 
-    vagas = ler_vagas_csv() 
-    for vaga in vagas: 
-        vaga["aberta"] = vaga_aberta(vaga) 
-        vaga["compatibilidade"] = compatibilidade(vaga["skills"], MINHAS_SKILLS) 
-        vaga["faltam"] = skills_que_faltam(vaga["skills"], MINHAS_SKILLS) 
-    return vagas 
+
+from django.shortcuts import get_object_or_404, render 
+
+ 
+
+from vagas.dados import MINHAS_SKILLS 
+
+from vagas.models import Area, Empresa, Vaga 
+
+from vagas.regras import compatibilidade, skills_que_faltam 
+
+ 
+
+ 
+
+def preparar(vaga): 
+
+    """Anota na vaga o resultado das regras, para o template mostrar.""" 
+
+    vaga.aberta = vaga.esta_aberta() 
+
+    vaga.compatibilidade = compatibilidade(vaga.lista_de_skills(), MINHAS_SKILLS) 
+
+    vaga.faltam = skills_que_faltam(vaga.lista_de_skills(), MINHAS_SKILLS) 
+
+    return vaga 
+
+ 
+
+ 
 
 def home(request): 
-    abertas = [] 
-    for vaga in vagas_com_regras(): 
-        if vaga["aberta"]: 
-            abertas.append(vaga) 
-    return render(request, "vagas/home.html", {"total": len(abertas)}) 
+
+    abertas = Vaga.objects.filter(prazo__gte=date.today()) 
+
+ 
+
+    destaques = [] 
+
+    for vaga in abertas[:3]: 
+
+        destaques.append(preparar(vaga)) 
+
+ 
+
+    contexto = { 
+
+        "total": abertas.count(), 
+
+        "destaques": destaques, 
+
+    } 
+
+    return render(request, "vagas/home.html", contexto) 
+
+ 
+
+ 
 
 def mural(request): 
+
+    area = request.GET.get("area", "") 
+
+    nivel = request.GET.get("nivel", "") 
+
     modalidade = request.GET.get("modalidade", "") 
-    vagas = vagas_com_regras() 
+
+ 
+
+    vagas = Vaga.objects.filter(prazo__gte=date.today()) 
+
+    if area: 
+
+        vagas = vagas.filter(area__nome=area) 
+
+    if nivel: 
+
+        vagas = vagas.filter(nivel=nivel) 
+
     if modalidade: 
-        filtradas = [] 
-        for vaga in vagas: 
-            if vaga["modalidade"] == modalidade: 
-                filtradas.append(vaga) 
-        vagas = filtradas 
+
+        vagas = vagas.filter(modalidade=modalidade) 
+
+ 
+
+    lista = [] 
+
+    for vaga in vagas: 
+
+        lista.append(preparar(vaga)) 
+
+ 
 
     contexto = { 
-        "vagas": vagas, 
-        "total": len(vagas), 
+
+        "vagas": lista, 
+
+        "total": len(lista), 
+
+        "filtrando": area or nivel or modalidade, 
+
+        "area": area, 
+
+        "nivel": nivel, 
+
         "modalidade": modalidade, 
+
+        "areas": Area.objects.all(), 
+
+        "niveis": Vaga.NIVEIS, 
+
+        "modalidades": Vaga.MODALIDADES, 
+
     } 
+
     return render(request, "vagas/mural.html", contexto) 
 
+ 
+
+ 
+
 def detalhe(request, vaga_id): 
-    for vaga in vagas_com_regras(): 
-        if vaga["id"] == vaga_id: 
-            return render(request, "vagas/detalhe.html", {"vaga": vaga}) 
-    raise Http404("Vaga não encontrada") 
+
+    vaga = get_object_or_404(Vaga, id=vaga_id) 
+
+    return render(request, "vagas/detalhe.html", {"vaga": preparar(vaga)}) 
+
+ 
+
+ 
 
 def sobre(request): 
-    vagas = ler_vagas_csv() 
-    empresas = [] 
-    for vaga in vagas: 
-        if vaga["empresa"] not in empresas: 
-            empresas.append(vaga["empresa"]) 
 
     contexto = { 
-        "total": len(vagas), 
-        "empresas": len(empresas), 
+
+        "total": Vaga.objects.count(), 
+
+        "empresas": Empresa.objects.count(), 
+
     } 
+
     return render(request, "vagas/sobre.html", contexto) 
 
+ 
+
+ 
+
 def contato(request): 
+
     return render(request, "vagas/contato.html") 

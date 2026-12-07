@@ -13,7 +13,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"> 
 
   <link rel="stylesheet" 
-
     href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"> 
 
   <link rel="stylesheet" href="{% static 'vagas/css/develas.css' %}"> 
@@ -32,12 +31,48 @@
 
   {% include "vagas/partials/rodape.html" %} 
 
-  <script 
+  <!-- Bootstrap JS fechado corretamente -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script> 
 
-    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"> 
+  <!-- MODO ESCURO E MODO CLARO SCRIPT -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const html = document.documentElement;
+        const btnTema = document.getElementById("btn-tema-site");
+        const iconeTema = document.getElementById("icone-tema");
+        const textoTema = document.getElementById("texto-tema");
 
+        // Função para aplicar o tema e atualizar o visual do botão
+        function aplicarTema(tema) {
+            html.setAttribute("data-bs-theme", tema);
+            localStorage.setItem("develas_site_theme", tema);
+
+            if (iconeTema && textoTema) {
+                if (tema === "dark") {
+                    iconeTema.textContent = "☀️";
+                    textoTema.textContent = "Modo Claro";
+                } else {
+                    iconeTema.textContent = "🌙";
+                    textoTema.textContent = "Modo Escuro";
+                }
+            }
+        }
+
+        // Carrega o tema salvo (ou inicia no claro por padrão)
+        const temaSalvo = localStorage.getItem("develas_site_theme") || "light";
+        aplicarTema(temaSalvo);
+
+        // Alterna entre claro e escuro ao clicar
+        if (btnTema) {
+            btnTema.addEventListener("click", function () {
+                const temaAtual = html.getAttribute("data-bs-theme");
+                const proximoTema = temaAtual === "dark" ? "light" : "dark";
+                aplicarTema(proximoTema);
+            });
+        }
+    });
   </script> 
 
 </body> 
 
-</html> 
+</html>

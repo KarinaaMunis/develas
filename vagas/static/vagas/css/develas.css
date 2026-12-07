@@ -65,3 +65,55 @@
   color: var(--cor-destaque); 
 
 } 
+
+/* =========================================
+   TEMA CLARO E ESCURO - SITE DEVELAS
+   ========================================= */
+
+/* 1. MODO CLARO (Padrão) */
+:root,
+[data-bs-theme="light"] {
+    --fundo-pagina: #fff5f8;
+    --fundo-card: #ffffff;
+    --texto-principal: #3b1c2a;
+    --rosa-destaque: #d63384;
+    --rosa-suave: #fce4ec;
+    --borda-card: #f48fb1;
+}
+
+/* 2. MODO ESCURO */
+[data-bs-theme="dark"] {
+    --fundo-pagina: #181014;
+    --fundo-card: #24171e;
+    --texto-principal: #fce4ec;
+    --rosa-destaque: #f48fb1;
+    --rosa-suave: #3b2430;
+    --borda-card: #4d2e3e;
+}
+
+/* Aplicação automática nas telas e cards do site */
+body {
+    background-color: var(--fundo-pagina) !important;
+    color: var(--texto-principal) !important;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.card, .list-group-item, .bg-white, .bg-light {
+    background-color: var(--fundo-card) !important;
+    color: var(--texto-principal) !important;
+    border-color: var(--borda-card) !important;
+}
+
+/* Estilo do botão de alternar tema na Navbar */
+#btn-tema-site {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+#btn-tema-site:hover {
+    background-color: #ffffff;
+    color: #d63384;
+}

@@ -1,0 +1,115 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{{ title }} | Coordenação DevElas{% endblock %}
+
+{% block branding %}
+<h1 id="site-name" style="display: flex; align-items: center; gap: 12px;">
+    <a href="{% url 'admin:index' %}" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+        <img src="{% static 'vagas/img/logo.png' %}" alt="Logo DevElas" style="height: 36px; width: auto;">
+        <span style="font-weight: 700; color: #ffffff;">Coordenação DevElas</span>
+    </a>
+</h1>
+{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+    /* 1. MODO CLARO (Rosa suave pastel com destaque escuro) */
+    :root,
+    html[data-theme="light"] {
+        --primary: #d63384;          /* Rosa destaque escuro no topo */
+        --secondary: #e668a4;        /* Rosa médio para barras de seção */
+        --accent: #f8bbd0;           /* Rosa pastel claro para detalhes */
+        --primary-fg: #ffffff;
+        --body-bg: #fff5f8;          /* Fundo rosa pastel bem suave */
+        --body-fg: #3b1c2a;          /* Texto escuro com tom vinho/ameixa */
+        --darkened-bg: #fce4ec;      /* Caixas laterais em rosa pastel */
+        --hairline-color: #f8bbd0;
+        --border-color: #f48fb1;
+        --link-fg: #ad1457;          /* Rosa escuro para links */
+        --link-hover-color: #880e4f;
+        --button-bg: #d63384;
+        --button-hover-bg: #ad1457;
+        --default-button-bg: #880e4f;
+        --default-button-hover-bg: #560027;
+        --card-bg: #ffffff;
+    }
+
+    /* 2. MODO ESCURO (Rosa noturno elegante e confortável para os olhos) */
+    html[data-theme="dark"] {
+        --primary: #880e4f;          /* Rosa vinho profundo no cabeçalho */
+        --secondary: #ad1457;        /* Rosa escuro para barras de seção */
+        --accent: #f48fb1;           /* Rosa pastel luminoso nos detalhes */
+        --primary-fg: #ffffff;
+        --body-bg: #181014;          /* Fundo escuro com leve subtom rosado */
+        --body-fg: #fce4ec;          /* Texto claro rosado */
+        --darkened-bg: #24171e;      /* Caixas laterais e tabelas escuras */
+        --hairline-color: #3b2430;
+        --border-color: #4d2e3e;
+        --link-fg: #f48fb1;          /* Rosa pastel claro para leitura fácil */
+        --link-hover-color: #f8bbd0;
+        --button-bg: #c2185b;
+        --button-hover-bg: #e91e63;
+        --default-button-bg: #ad1457;
+        --default-button-hover-bg: #d81b60;
+        --card-bg: #24171e;
+    }
+
+    /* 3. MODO AUTOMÁTICO DO SISTEMA (Acompanha o tema escuro do computador) */
+    @media (prefers-color-scheme: dark) {
+        html[data-theme="auto"] {
+            --primary: #880e4f;
+            --secondary: #ad1457;
+            --accent: #f48fb1;
+            --primary-fg: #ffffff;
+            --body-bg: #181014;
+            --body-fg: #fce4ec;
+            --darkened-bg: #24171e;
+            --hairline-color: #3b2430;
+            --border-color: #4d2e3e;
+            --link-fg: #f48fb1;
+            --link-hover-color: #f8bbd0;
+            --button-bg: #c2185b;
+            --button-hover-bg: #e91e63;
+            --default-button-bg: #ad1457;
+            --default-button-hover-bg: #d81b60;
+            --card-bg: #24171e;
+        }
+    }
+
+    /* Ajustes visuais extras para combinar com o DevElas */
+    #header {
+        background: var(--primary);
+        border-bottom: 4px solid var(--accent);
+        color: #ffffff;
+    }
+
+    #header a:link, #header a:visited {
+        color: #ffffff;
+    }
+
+    .module h2, .module caption, .inline-group h2 {
+        background: var(--secondary);
+        color: #ffffff;
+        border-radius: 8px 8px 0 0;
+        font-weight: 600;
+    }
+
+    .module {
+        border-radius: 8px;
+        border: 1px solid var(--border-color);
+        background: var(--card-bg);
+    }
+
+    .button, input[type=submit], input[type=button], .submit-row input, a.button {
+        border-radius: 20px;
+        font-weight: 600;
+    }
+
+    #content h1 {
+        color: var(--link-fg);
+        font-weight: 700;
+    }
+</style>
+{% endblock %}
