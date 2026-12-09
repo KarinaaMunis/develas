@@ -117,3 +117,29 @@ body {
     background-color: #ffffff;
     color: #d63384;
 }
+
+/* bolinha com as iniciais da mentora */ 
+
+.avatar-mentora { 
+
+  width: 3.2rem; 
+
+  height: 3.2rem; 
+
+  border-radius: 50%; 
+
+  background-color: var(--cor-destaque); 
+
+  color: #fff; 
+
+  font-weight: 700; 
+
+  display: flex; 
+
+  align-items: center; 
+
+  justify-content: center; 
+
+  flex-shrink: 0; 
+
+} 

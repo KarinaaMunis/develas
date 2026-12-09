@@ -6,10 +6,13 @@
 
   <div class="container"> 
 
-  <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="{% url 'home' %}">
-    <img class="logo-develas" src="{% static 'vagas/img/logo.png' %}" alt="DevElas">
-</a>
+    <a class="navbar-brand fw-bold d-flex align-items-center gap-2" 
 
+       href="{% url 'home' %}"> 
+
+      <img class="logo-develas" src="{% static 'vagas/img/logo.png' %}" alt="DevElas">
+
+    </a> 
 
     <button class="navbar-toggler" type="button" aria-label="Abrir menu" 
 
@@ -51,15 +54,21 @@
 
         <li class="nav-item"> 
 
+          <a class="nav-link {% if pagina == 'mentoras' %}active{% endif %}" 
+
+             href="{% url 'mentoras' %}">Mentoras</a> 
+
+        </li> 
+
+        <li class="nav-item"> 
+
           <a class="nav-link {% if pagina == 'contato' %}active{% endif %}" 
 
              href="{% url 'contato' %}">Fale Conosco</a> 
 
-        <li class="nav-item ms-lg-3 d-flex align-items-center">
+             <li class="nav-item ms-lg-3 d-flex align-items-center">
     <button id="btn-tema-site" type="button" class="btn btn-sm rounded-pill px-3" aria-label="Alternar tema">
         <span id="icone-tema">🌙</span> <span id="texto-tema">Modo Escuro</span>
-    </button>
-</li>
 
         </li> 
 
