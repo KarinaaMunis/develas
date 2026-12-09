@@ -104,19 +104,63 @@ body {
     border-color: var(--borda-card) !important;
 }
 
-/* Estilo do botão de alternar tema na Navbar */
+/* BOTÃO TOGGLE DE TEMA - DEVELAS */
+
 #btn-tema-site {
-    background-color: rgba(255, 255, 255, 0.2);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    font-weight: 600;
-    transition: all 0.2s ease;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+
+    width: 78px !important;
+    min-width: 78px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+
+    padding: 4px !important;
+    margin: 0 !important;
+
+    border: 1px solid #ffffff !important;
+    border-radius: 50px !important;
+
+    background: #30232b !important;
+
+    display: flex !important;
+    align-items: center !important;
+
+    position: relative !important;
+    overflow: hidden !important;
+
+    cursor: pointer;
+    box-shadow: none !important;
+    transition: background 0.3s ease !important;
 }
 
-#btn-tema-site:hover {
-    background-color: #ffffff;
-    color: #d63384;
+/* Bolinha */
+#btn-tema-site .bolinha-tema {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+
+    border-radius: 50% !important;
+    background: #ffffff !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    font-size: 17px;
+    line-height: 1;
+
+    position: absolute !important;
+    left: 4px !important;
+
+    transition: transform 0.3s ease !important;
 }
+
+/* Bolinha à direita no modo escuro */
+html[data-bs-theme="dark"] #btn-tema-site .bolinha-tema {
+    transform: translateX(38px) !important;
+}
+
 
 /* bolinha com as iniciais da mentora */ 
 
@@ -143,3 +187,57 @@ body {
   flex-shrink: 0; 
 
 } 
+
+
+/* INTERRUPTOR DE TEMA DEVELAS */
+
+#btn-tema-site {
+    all: unset !important;
+    box-sizing: border-box !important;
+
+    width: 78px !important;
+    height: 40px !important;
+    min-width: 78px !important;
+
+    padding: 3px !important;
+    border-radius: 999px !important;
+
+    background: #30232b !important;
+
+    display: flex !important;
+    align-items: center !important;
+
+    position: relative !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+}
+
+#btn-tema-site .bolinha-tema {
+    box-sizing: border-box !important;
+
+    width: 32px !important;
+    height: 32px !important;
+
+    border-radius: 50% !important;
+    background: #ffffff !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    font-size: 17px !important;
+    line-height: 1 !important;
+
+    position: absolute !important;
+    left: 3px !important;
+
+    transition: transform 0.3s ease !important;
+}
+
+html[data-bs-theme="dark"] #btn-tema-site .bolinha-tema {
+    transform: translateX(38px) !important;
+}
+
+#btn-tema-site:hover {
+    filter: brightness(1.15);
+}

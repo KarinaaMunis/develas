@@ -1,83 +1,67 @@
-{% load static %} 
 
-{% with pagina=request.resolver_match.url_name %} 
+{% load static %}
 
-<nav class="navbar navbar-expand-md navbar-dark bg-develas"> 
+{% with pagina=request.resolver_match.url_name %}
 
-  <div class="container"> 
+<nav class="navbar navbar-expand-md navbar-dark bg-develas">
+    <div class="container">
 
-    <a class="navbar-brand fw-bold d-flex align-items-center gap-2" 
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2"
+           href="{% url 'home' %}">
+            <img class="logo-develas"
+                 src="{% static 'vagas/img/logo.png' %}"
+                 alt="DevElas">
+        </a>
 
-       href="{% url 'home' %}"> 
+        <button class="navbar-toggler" type="button"
+                aria-label="Abrir menu"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
 
-      <img class="logo-develas" src="{% static 'vagas/img/logo.png' %}" alt="DevElas">
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto align-items-md-center">
 
-    </a> 
+                <li class="nav-item">
+                    <a class="nav-link {% if pagina == 'home' %}active{% endif %}"
+                       href="{% url 'home' %}">Início</a>
+                </li>
 
-    <button class="navbar-toggler" type="button" aria-label="Abrir menu" 
+                <li class="nav-item">
+                    <a class="nav-link {% if pagina == 'sobre' %}active{% endif %}"
+                       href="{% url 'sobre' %}">Sobre</a>
+                </li>
 
-            data-bs-toggle="collapse" data-bs-target="#menu"> 
+                <li class="nav-item">
+                    <a class="nav-link {% if pagina == 'mural' or pagina == 'detalhe' %}active{% endif %}"
+                       href="{% url 'mural' %}">Vagas</a>
+                </li>
 
-      <span class="navbar-toggler-icon"></span> 
+                <li class="nav-item">
+                    <a class="nav-link {% if pagina == 'mentoras' %}active{% endif %}"
+                       href="{% url 'mentoras' %}">Mentoras</a>
+                </li>
 
-    </button> 
+                <li class="nav-item">
+                    <a class="nav-link {% if pagina == 'contato' %}active{% endif %}"
+                       href="{% url 'contato' %}">Fale Conosco</a>
+                </li>
 
-    <div class="collapse navbar-collapse" id="menu"> 
+                <!-- BOTÃO DE TEMA -->
+                <li class="nav-item ms-md-3 d-flex align-items-center py-2">
+                    <button id="btn-tema-site"
+                            type="button"
+                            aria-label="Ativar modo escuro"
+                            aria-pressed="false"
+                            title="Alternar tema">
+                        <span class="bolinha-tema" id="icone-tema">☀️</span>
+                    </button>
+                </li>
 
-      <ul class="navbar-nav ms-auto"> 
+            </ul>
+        </div>
+    </div>
+</nav>
 
-        <li class="nav-item"> 
-
-          <a class="nav-link {% if pagina == 'home' %}active{% endif %}" 
-
-             href="{% url 'home' %}">Início</a> 
-
-        </li> 
-
-        <li class="nav-item"> 
-
-          <a class="nav-link {% if pagina == 'sobre' %}active{% endif %}" 
-
-             href="{% url 'sobre' %}">Sobre</a> 
-
-        </li> 
-
-        <li class="nav-item"> 
-
-          <a class="nav-link 
-
-             {% if pagina == 'mural' or pagina == 'detalhe' %}active{% endif %}" 
-
-             href="{% url 'mural' %}">Vagas</a> 
-
-        </li> 
-
-        <li class="nav-item"> 
-
-          <a class="nav-link {% if pagina == 'mentoras' %}active{% endif %}" 
-
-             href="{% url 'mentoras' %}">Mentoras</a> 
-
-        </li> 
-
-        <li class="nav-item"> 
-
-          <a class="nav-link {% if pagina == 'contato' %}active{% endif %}" 
-
-             href="{% url 'contato' %}">Fale Conosco</a> 
-
-             <li class="nav-item ms-lg-3 d-flex align-items-center">
-    <button id="btn-tema-site" type="button" class="btn btn-sm rounded-pill px-3" aria-label="Alternar tema">
-        <span id="icone-tema">🌙</span> <span id="texto-tema">Modo Escuro</span>
-
-        </li> 
-
-      </ul> 
-
-    </div> 
-
-  </div> 
-
-</nav> 
-
-{% endwith %} 
+{% endwith %}

@@ -34,44 +34,45 @@
   <!-- Bootstrap JS fechado corretamente -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script> 
 
-  <!-- MODO ESCURO E MODO CLARO SCRIPT -->
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-        const html = document.documentElement;
-        const btnTema = document.getElementById("btn-tema-site");
-        const iconeTema = document.getElementById("icone-tema");
-        const textoTema = document.getElementById("texto-tema");
+  
+<!-- MODO CLARO E ESCURO - DEVELAS -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const html = document.documentElement;
+    const btnTema = document.getElementById("btn-tema-site");
+    const iconeTema = document.getElementById("icone-tema");
 
-        // Função para aplicar o tema e atualizar o visual do botão
-        function aplicarTema(tema) {
-            html.setAttribute("data-bs-theme", tema);
-            localStorage.setItem("develas_site_theme", tema);
+    if (!btnTema || !iconeTema) return;
 
-            if (iconeTema && textoTema) {
-                if (tema === "dark") {
-                    iconeTema.textContent = "☀️";
-                    textoTema.textContent = "Modo Claro";
-                } else {
-                    iconeTema.textContent = "🌙";
-                    textoTema.textContent = "Modo Escuro";
-                }
-            }
-        }
+    function aplicarTema(tema) {
+        html.setAttribute("data-bs-theme", tema);
 
-        // Carrega o tema salvo (ou inicia no claro por padrão)
-        const temaSalvo = localStorage.getItem("develas_site_theme") || "light";
-        aplicarTema(temaSalvo);
+        const escuro = tema === "dark";
 
-        // Alterna entre claro e escuro ao clicar
-        if (btnTema) {
-            btnTema.addEventListener("click", function () {
-                const temaAtual = html.getAttribute("data-bs-theme");
-                const proximoTema = temaAtual === "dark" ? "light" : "dark";
-                aplicarTema(proximoTema);
-            });
-        }
+        iconeTema.textContent = escuro ? "🌙" : "☀️";
+
+        btnTema.setAttribute(
+            "aria-label",
+            escuro ? "Ativar modo claro" : "Ativar modo escuro"
+        );
+
+        btnTema.setAttribute("aria-pressed", String(escuro));
+
+        localStorage.setItem("develas_site_theme", tema);
+    }
+
+    const temaSalvo = localStorage.getItem("develas_site_theme") || "light";
+
+    aplicarTema(temaSalvo);
+
+    btnTema.addEventListener("click", function () {
+        const temaAtual = html.getAttribute("data-bs-theme");
+
+        aplicarTema(temaAtual === "dark" ? "light" : "dark");
     });
-  </script> 
+});
+</script>
+
 
 </body> 
 
