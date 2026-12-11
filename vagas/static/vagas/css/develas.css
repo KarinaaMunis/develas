@@ -10,6 +10,26 @@
 
 .bg-develas, .badge-develas { background-color: var(--cor-principal); } 
 
+/* ===== NAVBAR TRANSPARENTE E FIXA (GLASSMORPHISM) ===== */
+nav.bg-develas {
+    background-color: rgba(235, 138, 174, 0.78) !important; /* Rosa pastel translúcido no modo claro */
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25) !important;
+    transition: background-color 0.3s ease !important;
+}
+
+/* Versão transparente no Modo Escuro */
+html[data-bs-theme="dark"] nav.bg-develas {
+    background-color: rgba(145, 76, 106, 0.75) !important; /* Rosa fechado translúcido no modo escuro */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Evita que "Fale Conosco" e "Minha área" quebrem em duas linhas */
+.navbar-nav .nav-link {
+    white-space: nowrap !important;
+}
+
 .text-develas { color: var(--cor-principal); } 
 
 .borda-destaque { border-top: 4px solid var(--cor-destaque) !important; } 
@@ -104,140 +124,53 @@ body {
     border-color: var(--borda-card) !important;
 }
 
-/* BOTÃO TOGGLE DE TEMA - DEVELAS */
-
-#btn-tema-site {
-    appearance: none !important;
-    -webkit-appearance: none !important;
-
-    width: 78px !important;
-    min-width: 78px !important;
-    height: 40px !important;
-    min-height: 40px !important;
-
-    padding: 4px !important;
-    margin: 0 !important;
-
-    border: 1px solid #ffffff !important;
-    border-radius: 50px !important;
-
-    background: #30232b !important;
-
-    display: flex !important;
-    align-items: center !important;
-
-    position: relative !important;
-    overflow: hidden !important;
-
-    cursor: pointer;
-    box-shadow: none !important;
-    transition: background 0.3s ease !important;
-}
-
-/* Bolinha */
-#btn-tema-site .bolinha-tema {
-    width: 30px !important;
-    height: 30px !important;
-    min-width: 30px !important;
-
-    border-radius: 50% !important;
-    background: #ffffff !important;
-
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-
-    font-size: 17px;
-    line-height: 1;
-
-    position: absolute !important;
-    left: 4px !important;
-
-    transition: transform 0.3s ease !important;
-}
-
-/* Bolinha à direita no modo escuro */
-html[data-bs-theme="dark"] #btn-tema-site .bolinha-tema {
-    transform: translateX(38px) !important;
-}
-
-
-/* bolinha com as iniciais da mentora */ 
-
-.avatar-mentora { 
-
-  width: 3.2rem; 
-
-  height: 3.2rem; 
-
-  border-radius: 50%; 
-
-  background-color: var(--cor-destaque); 
-
-  color: #fff; 
-
-  font-weight: 700; 
-
-  display: flex; 
-
-  align-items: center; 
-
-  justify-content: center; 
-
-  flex-shrink: 0; 
-
-} 
-
-
-/* INTERRUPTOR DE TEMA DEVELAS */
-
+/* ===== BOTÃO TOGGLE DE TEMA - DEVELAS ===== */
 #btn-tema-site {
     all: unset !important;
     box-sizing: border-box !important;
 
-    width: 78px !important;
-    height: 40px !important;
-    min-width: 78px !important;
+    width: 64px !important;
+    min-width: 64px !important;
+    height: 34px !important;
 
-    padding: 3px !important;
     border-radius: 999px !important;
+    border: 2.5px solid #ffffff !important;          /* Borda branca limpa */
+    background-color: #ffd6e7 !important;          /* Fundo rosa bebê pastel */
 
-    background: #30232b !important;
-
-    display: flex !important;
+    display: inline-flex !important;
     align-items: center !important;
-
     position: relative !important;
     cursor: pointer !important;
     flex-shrink: 0 !important;
+    transition: background-color 0.3s ease, border-color 0.3s ease !important;
 }
 
+/* Bolinha interna */
 #btn-tema-site .bolinha-tema {
     box-sizing: border-box !important;
 
-    width: 32px !important;
-    height: 32px !important;
-
+    width: 22px !important;
+    height: 22px !important;
     border-radius: 50% !important;
-    background: #ffffff !important;
-
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-
-    font-size: 17px !important;
-    line-height: 1 !important;
+    background-color: #ff85b3 !important;          /* Bolinha rosa chiclete pastel */
 
     position: absolute !important;
-    left: 3px !important;
+    left: 3.5px !important;
 
-    transition: transform 0.3s ease !important;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s ease !important;
+}
+
+/* MODO ESCURO ATIVO (Lilás pastel suave) */
+html[data-bs-theme="dark"] #btn-tema-site {
+    background-color: #4d2e3e !important;          
+    border-color: #181014 !important;             
 }
 
 html[data-bs-theme="dark"] #btn-tema-site .bolinha-tema {
-    transform: translateX(38px) !important;
+    transform: translateX(30px) !important;        
+    background-color: #ff85b3 !important;          
 }
 
 #btn-tema-site:hover {
-    filter: brightness(1.15);
+    filter: brightness(1.04);
 }

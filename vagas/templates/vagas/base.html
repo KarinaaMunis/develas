@@ -19,7 +19,7 @@
 
 </head> 
 
-<body class="d-flex flex-column min-vh-100 bg-light"> 
+<body class="d-flex flex-column min-vh-100"> 
 
   {% include "vagas/partials/navbar.html" %} 
 
@@ -40,39 +40,30 @@
 document.addEventListener("DOMContentLoaded", function () {
     const html = document.documentElement;
     const btnTema = document.getElementById("btn-tema-site");
-    const iconeTema = document.getElementById("icone-tema");
 
-    if (!btnTema || !iconeTema) return;
+    if (!btnTema) return;
 
     function aplicarTema(tema) {
         html.setAttribute("data-bs-theme", tema);
-
         const escuro = tema === "dark";
-
-        iconeTema.textContent = escuro ? "🌙" : "☀️";
 
         btnTema.setAttribute(
             "aria-label",
             escuro ? "Ativar modo claro" : "Ativar modo escuro"
         );
-
         btnTema.setAttribute("aria-pressed", String(escuro));
-
         localStorage.setItem("develas_site_theme", tema);
     }
 
     const temaSalvo = localStorage.getItem("develas_site_theme") || "light";
-
     aplicarTema(temaSalvo);
 
     btnTema.addEventListener("click", function () {
         const temaAtual = html.getAttribute("data-bs-theme");
-
         aplicarTema(temaAtual === "dark" ? "light" : "dark");
     });
 });
 </script>
-
 
 </body> 
 

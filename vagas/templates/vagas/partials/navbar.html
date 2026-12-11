@@ -2,7 +2,7 @@
 
 {% with pagina=request.resolver_match.url_name %} 
 
-<nav class="navbar navbar-expand-md navbar-dark bg-develas"> 
+<nav class="navbar navbar-expand-md navbar-dark bg-develas sticky-top">
 
   <div class="container"> 
 
@@ -10,10 +10,9 @@
 
        href="{% url 'home' %}"> 
 
-      <img class="logo-develas" src="{% static 'vagas/img/logo.svg' %}" alt=""> 
-
-      DevElas 
-
+  <img class="logo-develas"
+                 src="{% static 'vagas/img/logo.png' %}"
+                 alt="DevElas">
     </a> 
 
     <button class="navbar-toggler" type="button" aria-label="Abrir menu" 
@@ -111,19 +110,19 @@
             <a class="btn btn-light btn-sm" href="{% url 'entrar' %}">Entrar</a> 
 
           </li> 
-          
-          <!-- BOTÃO DE TEMA -->
-                <li class="nav-item ms-md-3 d-flex align-items-center py-2">
-                    <button id="btn-tema-site"
-                            type="button"
-                            aria-label="Ativar modo escuro"
-                            aria-pressed="false"
-                            title="Alternar tema">
-                        <span class="bolinha-tema" id="icone-tema">☀️</span>
-                    </button>
-                </li>
-
         {% endif %} 
+
+          <!-- BOTÃO DE TEMA -->
+         <li class="nav-item ms-md-3 d-flex align-items-center py-2">
+    <button id="btn-tema-site"
+            class="toggle-develas"
+            type="button"
+            aria-label="Ativar modo escuro"
+            aria-pressed="false"
+            title="Alternar tema">
+        <span class="bolinha-tema"></span>
+            </button>
+        </li>
 
       </ul> 
 
