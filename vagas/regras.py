@@ -4,6 +4,10 @@ from datetime import date
 
  
 
+from django.core.exceptions import ValidationError 
+
+ 
+
  
 
 def minusculas(skills): 
@@ -103,3 +107,23 @@ def vaga_aberta(vaga, hoje=None):
         hoje = date.today() 
 
     return vaga["prazo"] >= hoje 
+
+ 
+
+ 
+
+def validar_tamanho_da_foto(foto): 
+
+    """Recusa fotos com mais de 2 MB, para o site continuar leve. 
+
+ 
+
+    O Django chama esta função sozinho, antes de salvar a foto. 
+
+    """ 
+
+    limite = 2 * 1024 * 1024  # 2 MB, contados em bytes 
+
+    if foto.size > limite: 
+
+        raise ValidationError("A foto pode ter no máximo 2 MB.") 
